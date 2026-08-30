@@ -1,0 +1,12 @@
+guard let value = dictionary[key] else { return nil }
+func score(_ items: [Int]) -> Double { items.reduce(0, +) / Double(items.count) }
+let sorted = results.sorted { $0.timestamp < $1.timestamp }
+if case .failure(let error) = result { throw error }
+extension Array where Element: Comparable { var median: Element? { sorted()[count / 2] } }
+struct Point: Hashable { let x: Double; let y: Double }
+try await withThrowingTaskGroup(of: Data.self) { group in group.addTask { try await fetch(url) } }
+private var cache: [String: [UInt32: Double]] = [:]
+switch state { case .idle: break; case .running(let t): update(t) }
+for (index, element) in collection.enumerated() where element.isValid { process(index, element) }
+let formatted = String(format: "%.2f ms (n=%d)", mean, count)
+@MainActor final class ViewModel: ObservableObject { @Published var items: [Item] = [] }

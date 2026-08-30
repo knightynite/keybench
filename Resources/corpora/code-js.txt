@@ -1,0 +1,12 @@
+const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+export default function useDebounce(value, delay = 300) { /* ... */ }
+if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+const { data, error, isLoading } = useQuery({ queryKey: ["profiles"], queryFn: fetchProfiles });
+items.filter(Boolean).map((x) => ({ ...x, id: String(x.id) }));
+document.querySelectorAll("[data-key]").forEach((el) => el.classList.toggle("active"));
+await new Promise((resolve) => setTimeout(resolve, 250));
+const [first = null, ...rest] = list ?? [];
+try { JSON.parse(raw); } catch { return fallback; }
+window.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+Object.entries(counts).sort(([, a], [, b]) => b - a).slice(0, 10);
+type Result<T> = { ok: true; value: T } | { ok: false; error: Error };

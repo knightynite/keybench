@@ -1,0 +1,12 @@
+def mean(xs): return sum(xs) / len(xs) if xs else 0.0
+with open(path, "r", encoding="utf-8") as f: data = json.load(f)
+results = [x for x in items if x.get("score", 0) > threshold]
+try: value = int(raw) except (TypeError, ValueError): value = None
+class Node: __slots__ = ("left", "right", "value")
+df = df[(df["wpm"] > 40) & (df["accuracy"] >= 0.95)].reset_index(drop=True)
+for key, group in itertools.groupby(sorted(rows, key=f), key=f): yield key, list(group)
+assert 0 <= p <= 1, f"probability out of range: {p!r}"
+logger.warning("retry %d/%d after %.1fs", attempt, max_attempts, delay)
+return {k: v for k, v in mapping.items() if v is not None}
+async def fetch_all(urls): return await asyncio.gather(*(fetch(u) for u in urls))
+np.percentile(samples, [2.5, 97.5], method="linear")

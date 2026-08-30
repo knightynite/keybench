@@ -1,0 +1,25 @@
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved
+
+# Build output
+build/
+*.app
+*.dmg
+
+# macOS
+.DS_Store
+
+# Local data. The database holds typing statistics and keyboard serial numbers,
+# and never belongs in the repository.
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.sqlite.bak-*
+
+# Editors
+.vscode/
+.idea/
+*.xcuserstate
+xcuserdata/

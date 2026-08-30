@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KeyBench — a macOS typing benchmark that knows your keyboard</title>
+<meta name="description" content="A macOS typing benchmark that attributes every test to the physical keyboard that produced it, and tells you whether one board is genuinely faster or just noise.">
+<meta property="og:title" content="KeyBench">
+<meta property="og:description" content="A macOS typing benchmark that knows which keyboard you are typing on.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #18181a; --surface: #222225; --line: #303035;
+    --text: #e8e8ec; --dim: #9a9aa4; --faint: #6a6a74;
+    --accent: #fabf2d; --good: #4ab870; --bad: #e54a4a;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f8f7f3; --surface: #eeece6; --line: #dedad0;
+      --text: #202022; --dim: #5c5a54; --faint: #8a877f;
+      --accent: #a8730c; --good: #268a4e; --bad: #c63030;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code, .mono { font-family: var(--mono); font-size: 0.9em; }
+
+  header { padding: 84px 0 56px; text-align: center; }
+  h1 { font-size: clamp(2.6rem, 7vw, 4rem); margin: 0 0 .3em; letter-spacing: -0.03em; }
+  h1 .b { color: var(--accent); }
+  .tag { font-size: clamp(1.05rem, 2.6vw, 1.3rem); color: var(--dim); margin: 0 auto 2rem; max-width: 640px; }
+  .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 22px; border-radius: 8px;
+    background: var(--accent); color: #18181a; font-weight: 600; border: 1px solid var(--accent);
+  }
+  .btn.alt { background: transparent; color: var(--text); border-color: var(--line); }
+  .btn:hover { text-decoration: none; opacity: .9; }
+
+  .shot { margin: 56px 0; }
+  .shot img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 1.5rem; margin: 0 0 .8em; letter-spacing: -0.01em; }
+  h3 { font-size: 1.02rem; margin: 0 0 .35em; }
+  p { margin: 0 0 1em; }
+  .lead { color: var(--dim); }
+
+  .why { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .why div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .why p { margin: 0; color: var(--dim); font-size: .93rem; }
+
+  .grid { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .grid p { color: var(--dim); font-size: .93rem; margin: 0; }
+  .grid h3 span { color: var(--accent); margin-right: .4em; }
+
+  pre {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+    padding: 16px; overflow-x: auto; font-family: var(--mono); font-size: .86rem; line-height: 1.6;
+  }
+  pre .c { color: var(--faint); }
+
+  .verdict {
+    background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--good);
+    border-radius: 8px; padding: 16px 18px; font-family: var(--mono); font-size: .88rem;
+  }
+  .verdict + .verdict { margin-top: 10px; border-left-color: var(--accent); }
+
+  ul.plain { margin: 0; padding-left: 1.15em; color: var(--dim); }
+  ul.plain li { margin-bottom: .5em; }
+  ul.plain strong { color: var(--text); font-weight: 600; }
+
+  footer { padding: 40px 0 64px; border-top: 1px solid var(--line); color: var(--faint); font-size: .88rem; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Key<span class="b">Bench</span></h1>
+    <p class="tag">A macOS typing benchmark that knows <em>which keyboard</em> you are typing on.</p>
+    <div class="btns">
+      <a class="btn" href="https://github.com/knightynite/keybench">View on GitHub</a>
+      <a class="btn alt" href="https://github.com/knightynite/keybench#install">Build it</a>
+    </div>
+  </header>
+
+  <div class="shot"><img src="screenshot.png" alt="KeyBench showing a typing test with the detected keyboard named in the corner"></div>
+
+  <section>
+    <h2>The problem</h2>
+    <p class="lead">
+      Every browser typing test measures your typing. None of them can tell a Magic Keyboard
+      from a custom 65% build, so results from every board you own land in one
+      undifferentiated pile. If you own more than one keyboard, the question you actually
+      want answered is which of them you are genuinely faster on, and whether that gap is
+      real or just noise.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why it has to be a native app</h2>
+    <div class="why">
+      <div>
+        <h3>Browsers have no device identity</h3>
+        <p>There is nothing in a <code>KeyboardEvent</code> that says which keyboard sent it. IOKit's HID layer is the only source of vendor ID, product ID, serial and transport.</p>
+      </div>
+      <div>
+        <h3>Browsers blur their clocks</h3>
+        <p>Event timestamps are coarsened as a Spectre mitigation, which destroys the sub-millisecond intervals that keyboard comparison and chatter detection depend on.</p>
+      </div>
+      <div>
+        <h3>HID sees only real presses</h3>
+        <p>macOS key auto-repeat is synthesised by the window server and never reaches HID. Every event is a genuine physical transition, which is what makes bounce detection trustworthy.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it measures</h2>
+    <div class="grid">
+      <div>
+        <h3><span>&#9679;</span>Typing</h3>
+        <p>Net and raw WPM, accuracy, consistency, CPM, character breakdown and correction rate. Time, words, quote, code, custom and zen modes.</p>
+      </div>
+      <div>
+        <h3><span>&#9679;</span>Per key and per pair</h3>
+        <p>Key heatmap by speed or error rate, key-pair latency with same-finger pairs flagged, dwell time, finger load, and an error taxonomy separating substitutions, insertions, omissions and transpositions.</p>
+      </div>
+      <div>
+        <h3><span>&#9679;</span>Hardware</h3>
+        <p>Switch chatter detection, rollover and NKRO testing, polling rate estimation, and a dead or sticky key sweep.</p>
+      </div>
+      <div>
+        <h3><span>&#9679;</span>Comparison</h3>
+        <p>An interleaved A/B protocol with matched text, alternating order, discarded warm-ups, and a verdict reported as a difference with a confidence interval.</p>
+      </div>
+      <div>
+        <h3><span>&#9679;</span>Practice</h3>
+        <p>Drills weighted toward the key pairs you are measurably slow on, built from that keyboard's own history.</p>
+      </div>
+      <div>
+        <h3><span>&#9679;</span>Yours to keep</h3>
+        <p>One local SQLite file, CSV export, six themes, and no network code anywhere in the app.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>It tells you when it does not know</h2>
+    <p class="lead">
+      Averaging two keyboards will always name a winner, even when there is nothing to
+      find. KeyBench pairs both boards on identical seeded text, alternates the order,
+      discards the first test after every swap, removes the long-run practice trend, and
+      then reports an interval rather than a number:
+    </p>
+    <div class="verdict">Board A is faster by 4.2 wpm (95% CI +1.1 to +7.3) over 14 paired blocks.</div>
+    <div class="verdict">No clear difference after 9 paired blocks. The gap is 1.3 wpm in favour of Board B, but the 95% interval (-2.4 to +5.0) includes zero, so it cannot be separated from chance. Around 31 paired blocks would be needed to resolve a difference this size.</div>
+  </section>
+
+  <section>
+    <h2>Honest limits</h2>
+    <ul class="plain">
+      <li><strong>This is not input latency.</strong> Millisecond figures here are intervals between keystrokes, not the lag between pressing a switch and seeing a character. Measuring that needs a high-speed camera or a hardware jig.</li>
+      <li><strong>Wireless receivers hide the keyboard.</strong> Every board paired to one Unifying or Bolt dongle presents the dongle's identity. KeyBench detects receivers and says so.</li>
+      <li><strong>Polling rate is inferred, not read.</strong> It cannot see a rate faster than you can generate events, and Bluetooth negotiates a variable interval rather than a fixed poll.</li>
+      <li><strong>The heatmap needs data.</strong> A few hundred keystrokes per keyboard before it means much.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Install</h2>
+    <p class="lead">macOS 14 or later, Apple silicon. No dependencies to fetch.</p>
+<pre><span class="c">git</span> clone https://github.com/knightynite/keybench.git
+<span class="c">cd</span> keybench
+./Scripts/build.sh
+<span class="c">open</span> build/KeyBench.app</pre>
+    <p class="lead">
+      Grant Input Monitoring when asked. Nothing typed leaves your Mac. Background typing
+      measurement exists but is off by default, records counters rather than characters,
+      and stops entirely whenever macOS signals a password field.
+    </p>
+  </section>
+
+  <footer class="wrap" style="padding-left:0;padding-right:0">
+    MIT licensed. Built by <a href="https://github.com/knightynite">Al Najafi</a>.
+    Word lists derived from public domain works.
+  </footer>
+</div>
+
+</body>
+</html>
